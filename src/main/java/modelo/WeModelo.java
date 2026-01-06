@@ -3,45 +3,38 @@ package modelo;
 public class WeModelo {
 
     public String resolverEjercicio(String dato1, String dato2) {
-        String respuesta = "=== EJERCICIO 6: Días del Mes (Sin Switch) ===\n\n";
+        String respuesta = "=== EJERCICIO 7: Búsqueda Secuencial ===\n\n";
 
-        // Validamos que hayan escrito algo
+        // Validamos que ambas cajas tengan datos
         if (dato1 == null || dato1.trim().isEmpty() || dato2 == null || dato2.trim().isEmpty()) {
-            return "Error: Por favor ingresa el MES en Dato 1 y el AÑO en Dato 2.";
+            return "Error: Ingresa la LISTA en Dato 1 y el NÚMERO A BUSCAR en Dato 2.";
         }
 
         try {
-            int mes = Integer.parseInt(dato1.trim());
-            int anio = Integer.parseInt(dato2.trim());
-            int dias = 0;
-
-            // Verificamos que el mes sea válido
-            if (mes < 1 || mes > 12) {
-                return "Error: El mes debe ser un número entre 1 y 12.";
-            }
-
-            // --- LÓGICA CON IF / ELSE ---
+            String[] partes = dato1.split(",");
+            int buscado = Integer.parseInt(dato2.trim());
             
-            // Grupo de meses con 31 días
-            if (mes == 1 || mes == 3 || mes == 5 || mes == 7 || mes == 8 || mes == 10 || mes == 12) {
-                dias = 31;
-            } 
-            // Grupo de meses con 30 días
-            else if (mes == 4 || mes == 6 || mes == 9 || mes == 11) {
-                dias = 30;
-            } 
-            // Caso especial: Febrero
-            else if (mes == 2) {
-                // Verificamos si es bisiesto
-                if ((anio % 4 == 0 && anio % 100 != 0) || (anio % 400 == 0)) {
-                    dias = 29;
-                    respuesta += "¡El año " + anio + " es Bisiesto!\n";
-                } else {
-                    dias = 28;
+            boolean encontrado = false;
+            String posiciones = "";
+
+            respuesta += "Buscando el número [" + buscado + "] en la lista...\n\n";
+
+            // Recorremos la lista para buscar
+            for (int i = 0; i < partes.length; i++) {
+                int numeroActual = Integer.parseInt(partes[i].trim());
+                
+                if (numeroActual == buscado) {
+                    encontrado = true;
+                    // Guardamos la posición (le sumamos 1 para que sea más humano, posición 1, 2, etc.)
+                    posiciones += " -> Encontrado en la posición: " + (i + 1) + "\n";
                 }
             }
 
-            respuesta += "El mes " + mes + " del año " + anio + " tiene: " + dias + " días.";
+            if (encontrado) {
+                respuesta += "¡ÉXITO! Se encontró el número:\n" + posiciones;
+            } else {
+                respuesta += "RESULTADO: El número " + buscado + " NO existe en la lista.";
+            }
 
         } catch (NumberFormatException e) {
             return "Error: Asegúrate de ingresar solo números enteros en ambas casillas.";
