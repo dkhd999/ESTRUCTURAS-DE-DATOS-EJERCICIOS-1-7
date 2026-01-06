@@ -1,39 +1,54 @@
 package modelo;
 
-import java.util.ArrayList;
-import java.util.Collections;
-
 public class WeModelo {
 
     public String resolverEjercicio(String dato1, String dato2) {
-        // Validación básica
-        if (dato1 == null || dato1.trim().isEmpty()) {
-            return "Por favor ingresa palabras en el Dato 1.";
-        }
-
         StringBuilder sb = new StringBuilder();
-        sb.append("=== EJERCICIO 2: Lista Inversa ===\n\n");
+        sb.append("=== EJERCICIO 3: Estadísticas de Notas ===\n\n");
 
-        // 1. Convertir el texto (separado por comas) en un Array
-        String[] arreglo = dato1.split(",");
-        
-        // 2. Crear y llenar la lista
-        ArrayList<String> lista = new ArrayList<>();
-        for (String palabra : arreglo) {
-            lista.add(palabra.trim()); // trim() quita espacios extra
+        if (dato1 == null || dato1.trim().isEmpty()) {
+            return "Error: Ingresa las notas separadas por coma en Dato 1.";
         }
-        
-        // Mostrar lista original
-        sb.append("Lista Original: ").append(lista).append("\n\n");
-        
-        // 3. Crear otra lista e invertirla
-        ArrayList<String> listaInversa = new ArrayList<>(lista);
-        Collections.reverse(listaInversa); // Método mágico para invertir
-        
-        // Mostrar lista invertida elemento por elemento
-        sb.append("--- Lista Invertida ---\n");
-        for (String elemento : listaInversa) {
-            sb.append(" -> ").append(elemento).append("\n");
+
+        try {
+            // 1. Separar los datos
+            String[] partes = dato1.split(",");
+            
+            double suma = 0;
+            double mayor = -1;  // Iniciamos muy bajo
+            double menor = 11;  // Iniciamos mas alto que la nota maxima posible (10)
+            int contador = 0;
+            
+            sb.append("Notas registradas: ");
+
+            for (String s : partes) {
+                // Convertir texto a numero decimal
+                double nota = Double.parseDouble(s.trim());
+                
+                // Validar rango lógico (0 a 10)
+                if(nota < 0 || nota > 10){
+                    return "Error: La nota " + nota + " no es válida (debe ser 0-10).";
+                }
+
+                sb.append("[").append(nota).append("] ");
+                
+                // Cálculos
+                suma += nota;
+                if (nota > mayor) mayor = nota;
+                if (nota < menor) menor = nota;
+                contador++;
+            }
+            
+            double media = suma / contador;
+            
+            sb.append("\n\n--- Resultados ---\n")
+              .append("Cantidad de notas: ").append(contador).append("\n")
+              .append("Promedio (Media):  ").append(String.format("%.2f", media)).append("\n")
+              .append("Nota Más Alta:     ").append(mayor).append("\n")
+              .append("Nota Más Baja:     ").append(menor);
+
+        } catch (NumberFormatException e) {
+            return "Error: Uno de los valores ingresados NO es un número válido.";
         }
 
         return sb.toString();
