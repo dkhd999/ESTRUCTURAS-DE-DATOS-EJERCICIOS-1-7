@@ -1,43 +1,52 @@
 package modelo;
 
-import java.util.Random;
-
 public class WeModelo {
 
     public String resolverEjercicio(String dato1, String dato2) {
-        String respuesta = "=== EJERCICIO 5: Ordenar Aleatorios (Método Burbuja) ===\n\n";
-        
-        int[] lista = new int[10];
-        Random rand = new Random();
-        
-        // 1. Llenar lista y mostrar original
-        respuesta += "Lista Original: [ ";
-        for(int i = 0; i < 10; i++) {
-            lista[i] = rand.nextInt(100); // 0 al 99
-            respuesta += lista[i] + " ";
+        String respuesta = "=== EJERCICIO 6: Días del Mes (Sin Switch) ===\n\n";
+
+        // Validamos que hayan escrito algo
+        if (dato1 == null || dato1.trim().isEmpty() || dato2 == null || dato2.trim().isEmpty()) {
+            return "Error: Por favor ingresa el MES en Dato 1 y el AÑO en Dato 2.";
         }
-        respuesta += "]\n\n";
-        
-        // 2. ORDENAR MANUALMENTE (Método de la Burbuja)
-        // Recorremos la lista varias veces comparando parejas
-        for (int i = 0; i < lista.length - 1; i++) {
-            for (int j = 0; j < lista.length - 1 - i; j++) {
-                // Si el número actual es mayor al siguiente, los intercambiamos
-                if (lista[j] > lista[j + 1]) {
-                    int auxiliar = lista[j];
-                    lista[j] = lista[j + 1];
-                    lista[j + 1] = auxiliar;
+
+        try {
+            int mes = Integer.parseInt(dato1.trim());
+            int anio = Integer.parseInt(dato2.trim());
+            int dias = 0;
+
+            // Verificamos que el mes sea válido
+            if (mes < 1 || mes > 12) {
+                return "Error: El mes debe ser un número entre 1 y 12.";
+            }
+
+            // --- LÓGICA CON IF / ELSE ---
+            
+            // Grupo de meses con 31 días
+            if (mes == 1 || mes == 3 || mes == 5 || mes == 7 || mes == 8 || mes == 10 || mes == 12) {
+                dias = 31;
+            } 
+            // Grupo de meses con 30 días
+            else if (mes == 4 || mes == 6 || mes == 9 || mes == 11) {
+                dias = 30;
+            } 
+            // Caso especial: Febrero
+            else if (mes == 2) {
+                // Verificamos si es bisiesto
+                if ((anio % 4 == 0 && anio % 100 != 0) || (anio % 400 == 0)) {
+                    dias = 29;
+                    respuesta += "¡El año " + anio + " es Bisiesto!\n";
+                } else {
+                    dias = 28;
                 }
             }
+
+            respuesta += "El mes " + mes + " del año " + anio + " tiene: " + dias + " días.";
+
+        } catch (NumberFormatException e) {
+            return "Error: Asegúrate de ingresar solo números enteros en ambas casillas.";
         }
-        
-        // 3. Mostrar lista ya ordenada
-        respuesta += "Lista Ordenada: [ ";
-        for(int i = 0; i < 10; i++) {
-            respuesta += lista[i] + " ";
-        }
-        respuesta += "]";
-        
+
         return respuesta;
     }
 }
